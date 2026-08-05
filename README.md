@@ -2,6 +2,11 @@
 
 An ATmega328P emulator written from scratch in C99.
 
+[![ci](https://github.com/TheModelStudent/avrcore/actions/workflows/ci.yml/badge.svg)](https://github.com/TheModelStudent/avrcore/actions/workflows/ci.yml)
+![C99](https://img.shields.io/badge/C-99-blue)
+![no dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
+![licence MIT](https://img.shields.io/badge/licence-MIT-blue)
+
 It runs real `avr-gcc` output. Load a hex file, give it a clock, and it
 executes instruction by instruction with the cycle counts from the datasheet,
 driving simulated timers, a USART, GPIO pins and the interrupt controller as
@@ -30,6 +35,14 @@ ctest --test-dir build --output-on-failure
 ```
 
 You get `libavrcore.a`, the `avrcore-run` command line tool, and the tests.
+
+## Where to start reading
+
+`src/core/flags.c` and `tests/test_flags.c`. The first transcribes the status
+register expressions out of the instruction set manual, the second derives the
+same answers a different way and compares them across all 65,536 operand pairs
+for ADD, SUB and SBC. Then `src/core/irq.c`, which is the part I'd defend in an
+interview.
 
 ## Why it's built this way
 
