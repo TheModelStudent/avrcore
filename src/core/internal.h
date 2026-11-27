@@ -35,4 +35,14 @@ void avr_eeprom_reset(avr_t *a);
 void avr_eeprom_tick(avr_t *a, uint8_t cycles);
 bool avr_eeprom_io_write(avr_t *a, uint16_t addr, uint8_t value);
 
+void avr_spi_reset(avr_t *a);
+void avr_spi_tick(avr_t *a, uint8_t cycles);
+bool avr_spi_io_read(avr_t *a, uint16_t addr, uint8_t *out);
+bool avr_spi_io_write(avr_t *a, uint16_t addr, uint8_t value);
+
+void avr_adc_reset(avr_t *a);
+void avr_adc_tick(avr_t *a, uint8_t cycles);
+bool avr_adc_io_read(avr_t *a, uint16_t addr, uint8_t *out);
+bool avr_adc_io_write(avr_t *a, uint16_t addr, uint8_t value);
+
 #endif /* AVRCORE_INTERNAL_H */

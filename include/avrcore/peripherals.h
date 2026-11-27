@@ -64,6 +64,23 @@ uint32_t avr_usart_frame_cycles(const avr_t *avr);
 /* Bits in a frame: 1 start, 5-9 data, maybe parity, 1 or 2 stop. */
 uint8_t avr_usart_frame_bits(const avr_t *avr);
 
+/*
+ * The device on the other end of the SPI bus. Called once per byte, when the
+ * byte has finished shifting (8 SCK periods after the SPDR write), with the
+ * byte the master sent; whatever it returns is what the master reads back
+ * from SPDR. Chip select is a GPIO like any other: watch it with
+ * avr_gpio_on_write. NULL to detach, after which MISO reads 0xFF.
+ */
+void avr_spi_on_transfer(avr_t *avr, avr_spi_xfer_fn fn, void *ctx);
+
+/*
+ * What the analog pins read. Called at the end of each conversion with the
+ * channel from ADMUX (0-8; 14 and 15 are answered by the chip itself).
+ * Return 0..1023; larger values are clamped. NULL to detach, after which
+ * every pin reads 0.
+ */
+void avr_adc_on_sample(avr_t *avr, avr_adc_sample_fn fn, void *ctx);
+
 /* Fire a Timer1 input capture, as the ICP1 pin would (16.6). */
 void avr_timer1_capture(avr_t *avr);
 

@@ -121,6 +121,19 @@
 #define AVR_REG_SPSR 0x4Du
 #define AVR_REG_SPDR 0x4Eu
 
+#define AVR_SPCR_SPR0 0u
+#define AVR_SPCR_SPR1 1u
+#define AVR_SPCR_CPHA 2u
+#define AVR_SPCR_CPOL 3u
+#define AVR_SPCR_MSTR 4u
+#define AVR_SPCR_DORD 5u
+#define AVR_SPCR_SPE  6u
+#define AVR_SPCR_SPIE 7u
+
+#define AVR_SPSR_SPI2X 0u
+#define AVR_SPSR_WCOL  6u
+#define AVR_SPSR_SPIF  7u
+
 /* 22.9 */
 #define AVR_REG_TWBR  0xB8u
 #define AVR_REG_TWSR  0xB9u
@@ -138,6 +151,15 @@
 #define AVR_REG_ADMUX  0x7Cu
 #define AVR_REG_DIDR0  0x7Eu
 #define AVR_REG_DIDR1  0x7Fu
+
+#define AVR_ADCSRA_ADPS0 0u   /* ADPS2:0 in bits 2:0 */
+#define AVR_ADCSRA_ADIE  3u
+#define AVR_ADCSRA_ADIF  4u
+#define AVR_ADCSRA_ADATE 5u
+#define AVR_ADCSRA_ADSC  6u
+#define AVR_ADCSRA_ADEN  7u
+
+#define AVR_ADMUX_ADLAR 5u    /* MUX3:0 in bits 3:0, REFS1:0 in bits 7:6 */
 
 /* 9.12, 10.11, 11.9, 13.4, 27.9 */
 #define AVR_REG_SMCR   0x53u

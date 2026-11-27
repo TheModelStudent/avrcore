@@ -138,8 +138,31 @@ typedef struct {
     uint8_t  eempe_countdown;
 } avr_eeprom_t;
 
+/* SPI master (19). SPCR, SPSR and SPDR themselves live in io[] like every
+ * other register, because the interrupt table reads SPIF and SPIE from there;
+ * this is only what the registers can't show. */
+typedef struct {
+    bool     busy;        /* a byte is being shifted */
+    uint32_t countdown;   /* CPU cycles until it's done */
+    uint8_t  tx;          /* the byte going out */
+    bool     spif_seen;   /* SPSR was read with SPIF set: half of the clear (19.5.2) */
+} avr_spi_t;
+
+/* ADC (24). Same split: the registers are in io[]. */
+typedef struct {
+    bool     converting;
+    uint32_t countdown;
+    bool     first;       /* the next conversion is the first since ADEN went up */
+    bool     locked;      /* ADCL was read and ADCH not yet (24.9.3) */
+} avr_adc_t;
+
 typedef void (*avr_usart_tx_fn)(void *ctx, uint8_t byte);
 typedef void (*avr_port_write_fn)(void *ctx, avr_port_id_t port, uint8_t value, uint8_t ddr);
+/* One byte both ways: what the master shifted out, and what comes back on MISO. */
+typedef uint8_t (*avr_spi_xfer_fn)(void *ctx, uint8_t mosi);
+/* The pin voltage on `channel` (0-7, or 8 for the temperature sensor) as a
+ * 10-bit conversion result, 0..1023. */
+typedef uint16_t (*avr_adc_sample_fn)(void *ctx, uint8_t channel);
 
 /*
  * The whole machine. It's a plain struct because the core never allocates,
@@ -171,6 +194,8 @@ typedef struct avr_s {
     avr_timer1_t timer1;
     avr_usart_t  usart0;
     avr_eeprom_t eeprom_ctl;
+    avr_spi_t    spi;
+    avr_adc_t    adc;
 
     /* Not a real register; the chip has no idea what crystal you soldered on.
      * The USART and EEPROM need it to turn a time into a cycle count. */
@@ -182,6 +207,10 @@ typedef struct avr_s {
     void             *usart_tx_ctx;
     avr_port_write_fn port_write;
     void             *port_write_ctx;
+    avr_spi_xfer_fn   spi_xfer;
+    void             *spi_xfer_ctx;
+    avr_adc_sample_fn adc_sample;
+    void             *adc_sample_ctx;
 
     uint64_t cycles;
 
